@@ -1,7 +1,8 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-import '../widgets/todo_model.dart';
+import '../../../../core/errors/app_errors.dart';
+import '../models/todo_model.dart';
 
 class TodoRemoteDataSource {
   final http.Client _client;
@@ -12,7 +13,7 @@ class TodoRemoteDataSource {
     final res = await _client.get(uri);
 
     if (res.statusCode < 200 || res.statusCode >= 300) {
-      throw Exception('HTTP ${res.statusCode}');
+      throw AppError('HTTP ${res.statusCode}');
     }
 
     final data = jsonDecode(res.body) as List;
@@ -29,7 +30,7 @@ class TodoRemoteDataSource {
     );
 
     if (res.statusCode < 200 || res.statusCode >= 300) {
-      throw Exception('HTTP ${res.statusCode}');
+      throw AppError('HTTP ${res.statusCode}');
     }
 
     final obj = jsonDecode(res.body) as Map<String, dynamic>;
@@ -44,7 +45,7 @@ class TodoRemoteDataSource {
       body: jsonEncode({'completed': completed}),
     );
     if (res.statusCode < 200 || res.statusCode >= 300) {
-      throw Exception('HTTP ${res.statusCode}');
+      throw AppError('HTTP ${res.statusCode}');
     }
   }
 }
